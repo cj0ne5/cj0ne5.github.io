@@ -1,0 +1,203 @@
+/*
+  ITD110 Zen Garden Project
+  Your name: Chris Jones
+  Your design concept (one sentence): everything on a single screen, so no
+  need to scroll. like a dashboard.
+
+  All of your CSS goes in this file.
+*/
+
+/*cheating and hiding a bunch of stuff*/
+#news img, 
+#skip-link,
+.hero-image,
+#events,
+#school-contact,
+#district-contact,
+#social,
+#legal
+{
+  display:none;
+}
+
+ul{
+  list-style-type:none;
+  margin:0px;
+  padding:0px;
+}
+
+
+/*while i'm working, hide all overflow*/
+*{
+  overflow:hidden;
+}
+
+body{
+  background-color:lemonchiffon;
+  display:grid;
+  width:90vw;
+  max-height:90vh;
+  overflow:hidden;
+  
+  margin:auto;
+  margin-top:3rem;
+  grid:
+        "header side-header" 2fr
+        "title title" 2fr
+        "nav icons" 3fr
+        "news news" 1fr /
+        2fr 1fr;
+}
+#site-header, #site-footer, #main{
+  display:contents;
+}
+#branding{
+  grid-area:header;
+}
+
+#utility-nav ul,
+#footer-nav ul{
+  position:absolute;
+  top:0px;
+  display:flex;
+  background:grey;
+  border-radius:50px;
+  font-size:0.5rem;
+  li{
+    padding:0.5rem;
+  }
+}
+
+
+#utility-nav ul{
+  left:0px;
+}
+
+#footer-nav ul{
+  right:0px;
+}
+
+#hero{
+  grid-area:title;
+  font-size:1rem;
+}
+#hero a{
+  background-color:green;
+  border-radius:30px;
+  padding:1rem;
+}
+
+img{
+  width:100%;
+  max-height:100%;
+}
+
+#news{
+  grid-area:news;
+  border-top:10px black solid;
+}
+.card-list{
+  display:flex;
+}
+.card-list h3{
+  padding:1rem;
+  background-color:aqua;
+  margin:2rem;
+  border-radius:30px;
+  text-decoration:none;
+}
+.card-list p{
+  display:none;
+}
+
+#quick-links{
+  grid-area:icons;
+  container-type:size;   /* lets children measure this grid area with cqw/cqh */
+  display:grid;
+  place-items:center;
+}
+
+#quick-links h2{
+  position:absolute;     /* keep the heading from taking space from the circle */
+}
+
+#quick-links .quick-link-list{
+  /* square: as big as possible but ≤ 90% of the area's width and ≤ 100% of its height */
+  width:min(90cqw, 100cqh);
+  aspect-ratio:1;
+  margin:0;
+  padding:0;
+  position:relative;
+  background-color:green;
+  border-radius:50%;
+}
+#quick-links img{
+  width:3vw;
+}
+
+#quick-links a{
+  font-size:0;
+  align-content:center;
+}
+
+#quick-links li {
+  --angle: calc(sibling-index() * 360deg / sibling-count());
+  --radius: 10vw;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15%;                 /* keeps the long labels from sprawling */
+  height: 15%;
+  text-align: center;
+  transform:
+    translate(-50%, -50%)                       /* center the item on the point */
+    translate(calc(cos(var(--angle)) * var(--radius)),
+              calc(sin(var(--angle)) * var(--radius)));
+  background-color:grey;
+  border-radius: 50%;
+
+}
+
+#main-nav{
+  grid-area:nav;
+
+}
+#main-nav .menu{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:3rem;
+
+  li{
+    background-color:grey;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    padding:1rem;
+  }
+
+}
+.submenu{
+  display:none;
+}
+
+#disclaimer{
+  overflow:visible;
+  position:absolute;
+  text-align:center;
+  top:10vw;
+  right:-12.5vw;
+  background-color:red;
+  font-size:0.5rem;
+  height:fit-content;
+  padding-left:70px;
+  padding-right:70px;
+  width:40vw;
+  transform:rotate(45deg);
+  z-index:10;
+}
+
+#disclaimer strong{
+    font-size:1.5rem;
+    display:block;
+}
