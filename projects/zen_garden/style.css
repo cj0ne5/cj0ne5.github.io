@@ -10,7 +10,6 @@
 /*cheating and hiding a bunch of stuff*/
 #news img, 
 #skip-link,
-.hero-image,
 #events,
 #school-contact,
 #district-contact,
@@ -51,8 +50,19 @@ body{
 #site-header, #site-footer, #main{
   display:contents;
 }
+#hero{
+  display:contents;
+}
 #branding{
   grid-area:header;
+}
+#branding a{
+  display:block;
+  width:20vw;
+}
+#branding img{
+  width:100vw;
+  max-height:100%;
 }
 
 #utility-nav ul,
@@ -96,16 +106,39 @@ img{
   grid-area:news;
   border-top:10px black solid;
 }
-.card-list{
-  display:flex;
+#news h2{
+  transform:translateY(-5rem);
+  background:lemonChiffon;
+  display:inline;
 }
+
+.card-list{
+  display:grid;           
+}
+@keyframes ticker{
+  0%{transform:translateX(250vw);} 
+  100%{transform:translateX(-100vw);}
+}
+/*https://css-tricks.com/starting-css-animations-mid-way/*/
+.card-list article{
+  --ticker-duration:15s;
+  grid-area:1 / 1;
+  width:fit-content; /* this is a block element, so i need to make it take up only the width of the text */
+  max-width:calc(350vw / sibling-count()); /* narrow enough that the cards never overlap */
+  animation:ticker var(--ticker-duration) infinite linear;
+  /* spread the cards evenly around one loop: card n starts n/count of the way through */
+  animation-delay:calc(-1 * var(--ticker-duration) * sibling-index() / sibling-count());
+}
+
 .card-list h3{
   padding:1rem;
   background-color:aqua;
-  margin:2rem;
+  margin:1rem;
   border-radius:30px;
+  font-size:0.8rem;
   text-decoration:none;
 }
+
 .card-list p{
   display:none;
 }
@@ -123,7 +156,8 @@ img{
 
 #quick-links .quick-link-list{
   /* square: as big as possible but ≤ 90% of the area's width and ≤ 100% of its height */
-  width:min(90cqw, 100cqh);
+  --circle-size: min(90cqw, 100cqh);
+  width:var(--circle-size);
   aspect-ratio:1;
   margin:0;
   padding:0;
@@ -142,12 +176,12 @@ img{
 
 #quick-links li {
   --angle: calc(sibling-index() * 360deg / sibling-count());
-  --radius: 10vw;
+  --radius: calc(var(--circle-size) * 0.35);
 
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 15%;                 /* keeps the long labels from sprawling */
+  width: 15%;           
   height: 15%;
   text-align: center;
   transform:
@@ -159,6 +193,16 @@ img{
 
 }
 
+.hero-image{
+  grid-area:icons;
+  z-index:1;
+  width:40%;
+  aspect-ratio:1;
+  object-fit:cover;
+  transform:translate(80%, 80%);
+  border-radius:50%;
+}
+
 #main-nav{
   grid-area:nav;
 
@@ -168,14 +212,17 @@ img{
   grid-template-columns: 1fr 1fr 1fr;
   gap:3rem;
 
-  li{
+}
+#main-nav ul li {
+    height: 10vh;
+    width: 10vw;
+    /* justify-content: center; */
+    align-items: center;
     background-color:grey;
     border-radius:20px;
     display:flex;
     justify-content:center;
     padding:1rem;
-  }
-
 }
 .submenu{
   display:none;
