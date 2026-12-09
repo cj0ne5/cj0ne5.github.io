@@ -6,6 +6,7 @@
 
   All of your CSS goes in this file.
 */
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Jaro:opsz@6..72&display=swap');
 
 /*cheating and hiding a bunch of stuff*/
 #news img, 
@@ -37,6 +38,7 @@ body{
   width:90vw;
   max-height:90vh;
   overflow:hidden;
+  font-family: "Atkinson Hyperlegible Next", sans-serif;
   
   margin:auto;
   margin-top:3rem;
@@ -47,6 +49,20 @@ body{
         "news news" 1fr /
         2fr 1fr;
 }
+
+@media (max-width: 600px) {
+    body {
+        grid:
+            "side-header" auto
+            "header" auto
+            "title" 1fr
+            "nav" auto
+            "icons" auto
+            "news" auto
+            / 1fr;
+    }
+}
+
 #site-header, #site-footer, #main{
   display:contents;
 }
@@ -90,6 +106,7 @@ body{
 #hero{
   grid-area:title;
   font-size:1rem;
+  font-family: "Jaro", sans-serif;
 }
 #hero a{
   background-color:green;
@@ -210,7 +227,7 @@ img{
 #main-nav .menu{
   display:grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap:3rem;
+  gap:1rem;
 
 }
 #main-nav ul li {
@@ -222,7 +239,8 @@ img{
     border-radius:20px;
     display:flex;
     justify-content:center;
-    padding:1rem;
+    padding:0.5rem;
+    font-size:0.8rem;
 }
 .submenu{
   display:none;
